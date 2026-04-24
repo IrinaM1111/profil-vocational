@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Profilul meu vocațional</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f5f5f0; color: #1a1a1a; min-height: 100vh; }
+.app { max-width: 700px; margin: 0 auto; padding: 2rem 1rem; }
+.screen { display: none; }
+.screen.active { display: block; }
+.hdr { text-align: center; margin-bottom: 2rem; }
+.hdr h1 { font-size: 24px; font-weight: 600; color: #1a1a1a; margin-bottom: 0.5rem; }
+.hdr p { font-size: 15px; color: #666; line-height: 1.6; }
+.card { background: #fff; border: 1px solid #e8e8e4; border-radius: 12px; padding: 1.5rem; margin-bottom: 1rem; }
+.prog-wrap { background: #e8e8e4; border-radius: 99px; height: 6px; margin-bottom: 0.5rem; overflow: hidden; }
+.prog-fill { height: 100%; background: #1D9E75; border-radius: 99px; transition: width 0.4s ease; }
+.prog-lbl { font-size: 12px; color: #999; text-align: right; margin-bottom: 1.5rem; }
+.qcard { background: #fff; border: 1px solid #e8e8e4; border-radius: 12px; padding: 1.25rem 1.5rem; margin-bottom: 1rem; }
+.qtext { font-size: 15px; color: #1a1a1a; line-height: 1.6; margin-bottom: 1rem; }
+.opts { display: flex; gap: 8px; }
+.ob { flex: 1; padding: 9px 6px; font-size: 13px; border: 1px solid #ddd; border-radius: 8px; background: #fff; color: #666; cursor: pointer; transition: all 0.15s; text-align: center; }
+.ob:hover { background: #f5f5f0; color: #1a1a1a; }
+.s2 { background: #E1F5EE !important; border-color: #1D9E75 !important; color: #0F6E56 !important; font-weight: 500; }
+.s1 { background: #FAEEDA !important; border-color: #BA7517 !important; color: #633806 !important; font-weight: 500; }
+.s0 { background: #f5f5f0 !important; border-color: #bbb !important; color: #666 !important; font-weight: 500; }
+.nav { display: flex; gap: 12px; justify-content: space-between; margin-top: 1.5rem; }
+.btn { padding: 11px 28px; border-radius: 8px; font-size: 14px; cursor: pointer; border: 1px solid #ddd; background: #fff; color: #1a1a1a; transition: all 0.15s; }
+.btn:hover { background: #f5f5f0; }
+.btn-p { background: #1D9E75; border-color: #1D9E75; color: #fff; font-weight: 500; }
+.btn-p:hover { background: #0F6E56; }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+.sec-title { font-size: 11px; font-weight: 600; color: #999; text-transform: uppercase; letter-spacing: 0.8px; margin: 2rem 0 0.75rem; }
+.profile-code { text-align: center; font-size: 36px; font-weight: 700; letter-spacing: 8px; color: #1D9E75; margin: 0.5rem 0 0.25rem; }
+.profile-names { text-align: center; font-size: 14px; color: #666; margin-bottom: 0.25rem; }
+.top3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-bottom: 0.5rem; }
+.tcard { border-radius: 12px; padding: 1rem 0.75rem; border: 1px solid; text-align: center; }
+.trank { font-size: 11px; font-weight: 500; opacity: 0.65; margin-bottom: 5px; }
+.ticon { font-size: 24px; display: block; margin-bottom: 5px; }
+.tname { font-size: 14px; font-weight: 600; margin-bottom: 3px; }
+.tscore { font-size: 22px; font-weight: 700; }
+.tscore-lbl { font-size: 11px; opacity: 0.55; }
+.srow { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.slbl { font-size: 13px; color: #555; width: 150px; flex-shrink: 0; }
+.sbar-wrap { flex: 1; background: #eee; border-radius: 99px; height: 8px; overflow: hidden; }
+.sbar { height: 100%; border-radius: 99px; transition: width 0.7s ease; }
+.snum { font-size: 13px; font-weight: 600; color: #1a1a1a; width: 36px; text-align: right; }
+.int-card { background: #fff; border: 1px solid #e8e8e4; border-radius: 12px; padding: 1.5rem; margin-bottom: 1rem; border-left-width: 4px; }
+.int-header { display: flex; align-items: center; gap: 10px; margin-bottom: 1rem; }
+.int-icon { font-size: 22px; }
+.int-title { font-size: 17px; font-weight: 600; color: #1a1a1a; }
+.int-score-pill { margin-left: auto; padding: 4px 12px; border-radius: 99px; font-size: 12px; font-weight: 600; }
+.int-desc { font-size: 14px; color: #444; line-height: 1.8; margin-bottom: 1rem; }
+.int-traits { display: flex; flex-wrap: wrap; gap: 6px; }
+.trait-chip { padding: 4px 12px; border-radius: 99px; font-size: 12px; border: 1px solid; }
+.prof-card { background: #fff; border: 1px solid #e8e8e4; border-radius: 12px; padding: 1.5rem; margin-bottom: 1rem; }
+.prof-card p { font-size: 14px; color: #444; line-height: 1.75; margin-bottom: 1rem; }
+.prof-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 8px; }
+.prof-chip { background: #f5f5f0; border: 1px solid #e8e8e4; border-radius: 8px; padding: 9px 12px; font-size: 13px; color: #1a1a1a; font-weight: 500; }
+.prof-chip small { display: block; font-size: 11px; color: #888; margin-top: 3px; font-weight: 400; }
+.intro-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; margin-top: 1rem; }
+.itype { border-radius: 8px; padding: 10px 8px; text-align: center; border: 1px solid; }
+.itype .ti { font-size: 20px; display: block; margin-bottom: 4px; }
+.itype .tn { font-size: 12px; font-weight: 600; }
+.footer-note { text-align: center; font-size: 12px; color: #bbb; margin-top: 2rem; }
+@media (max-width: 480px) {
+  .top3 { grid-template-columns: 1fr; }
+  .opts { flex-direction: column; }
+  .nav { flex-direction: column-reverse; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+
+<div class="screen active" id="sc-intro">
+  <div class="hdr">
+    <h1>🎯 Profilul tău vocațional</h1>
+    <p>Descoperă-ți interesele după teoria lui Holland, completată cu un profil digital modern</p>
+  </div>
+  <div class="card">
+    <p style="font-size:14px;color:#555;line-height:1.7;">Teoria lui <strong>John Holland</strong> identifică 6 tipuri de personalitate vocațională. Am adăugat <strong>Profilul Digital</strong> — un al 7-lea tip relevant pentru carierele contemporane.</p>
+    <div class="intro-grid">
+      <div class="itype" style="background:#E1F5EE;border-color:#5DCAA5;"><span class="ti">🔧</span><span class="tn" style="color:#0F6E56;">Realist</span></div>
+      <div class="itype" style="background:#E6F1FB;border-color:#85B7EB;"><span class="ti">🔬</span><span class="tn" style="color:#0C447C;">Investigativ</span></div>
+      <div class="itype" style="background:#FBEAF0;border-color:#ED93B1;"><span class="ti">🎨</span><span class="tn" style="color:#72243E;">Artistic</span></div>
+      <div class="itype" style="background:#FAEEDA;border-color:#FAC775;"><span class="ti">🤝</span><span class="tn" style="color:#633806;">Social</span></div>
+      <div class="itype" style="background:#FAECE7;border-color:#F0997B;"><span class="ti">📢</span><span class="tn" style="color:#712B13;">Întreprinzător</span></div>
+      <div class="itype" style="background:#F1EFE8;border-color:#B4B2A9;"><span class="ti">📋</span><span class="tn" style="color:#444441;">Convențional</span></div>
+      <div class="itype" style="background:#EEEDFE;border-color:#AFA9EC;"><span class="ti">💻</span><span class="tn" style="color:#3C3489;">Digital</span></div>
+    </div>
+  </div>
+  <p style="font-size:13px;color:#aaa;text-align:center;margin-bottom:1.5rem;">84 de itemi · estimare 12–18 minute</p>
+  <div style="text-align:center;"><button class="btn btn-p" onclick="startQuiz()">Începe chestionarul →</button></div>
+</div>
+
+<div class="screen" id="sc-quiz">
+  <div class="hdr"><h1>Chestionar de interese</h1></div>
+  <div class="prog-wrap"><div class="prog-fill" id="pfill" style="width:0%"></div></div>
+  <div class="prog-lbl" id="plbl"></div>
+  <div id="qcon"></div>
+  <div class="nav">
+    <button class="btn" id="bprev" onclick="prevPage()" disabled>← Anterior</button>
+    <button class="btn btn-p" id="bnext" onclick="nextPage()">Următor →</button>
+  </div>
+</div>
+
+<div class="screen" id="sc-results">
+  <div class="hdr">
+    <h1>Profilul tău vocațional</h1>
+    <p>Rezultatele tale personalizate</p>
+  </div>
+  <div class="profile-code" id="pcode"></div>
+  <div class="profile-names" id="pnames"></div>
+  <div class="sec-title">Top 3 interese dominante</div>
+  <div class="top3" id="top3g"></div>
+  <div class="sec-title">Toate scorurile tale</div>
+  <div id="allscores"></div>
+  <div class="sec-title">Ce spun interesele tale despre tine</div>
+  <div id="int-descs"></div>
+  <div class="sec-title">Profesii potrivite pentru profilul tău combinat</div>
+  <div class="prof-card" id="prof-section"></div>
+  <div style="text-align:center;margin-top:2rem;">
+    <button class="btn btn-p" onclick="restartQuiz()">Reia chestionarul</button>
+  </div>
+  <div class="footer-note">Profilul vocațional Holland + Digital</div>
+</div>
+
+</div>
+<script>
+const T = {
+  R:{ name:"Realist", icon:"🔧", color:{bg:"#E1F5EE",border:"#5DCAA5",text:"#0F6E56",bar:"#1D9E75"},
+    desc:"Interesele tale realiste arată că ești o persoană orientată spre concret, care găsește satisfacție în acțiune directă și rezultate vizibile. Nu ești atras de abstractizare sau de teorii lungi — preferi să faci, să construiești, să repari, să simți materialul sub mâini. Ai o gândire practică, picioarele pe pământ și o capacitate naturală de a evalua situațiile tehnice rapid și eficient. Ești rezistent fizic, ordonat în acțiune și te descurci excelent în medii unde există proceduri clare și sarcini tangibile. Oamenii cu profil Realist dominant sunt adesea persoane de bază pe care te poți bizui — nu promit, ci livrează.",
+    traits:["Practic și concret","Orientat spre acțiune","Rezistență fizică","Abilități tehnice","Lucru cu mâinile","Gândire spațială","Precizie și metodă"]},
+  I:{ name:"Investigativ", icon:"🔬", color:{bg:"#E6F1FB",border:"#85B7EB",text:"#0C447C",bar:"#378ADD"},
+    desc:"Interesele tale investigative dezvăluie o minte analitică, profundă și curios insațiabilă. Nu ești mulțumit cu răspunsuri de suprafață — vrei să înțelegi mecanismele, cauzele, structurile ascunse ale lucrurilor. Îți place să cercetezi, să pui întrebări incomode și să construiești argumente pe baza dovezilor. Gândești sistematic, observi detalii pe care alții le ignoră și preferi să lucrezi independent când ai o problemă interesantă de rezolvat. Ești confortabil cu incertitudinea — de fapt, întrebările fără răspuns te fascinează mai mult decât cele rezolvate. Oamenii cu profil Investigativ dominant sunt adesea cei care schimbă paradigmele, nu doar cei care urmează instrucțiunile.",
+    traits:["Curiozitate intelectuală","Gândire analitică","Raționament logic","Independență în gândire","Atenție la detalii","Spirit critic","Pasiune pentru cercetare"]},
+  A:{ name:"Artistic", icon:"🎨", color:{bg:"#FBEAF0",border:"#ED93B1",text:"#72243E",bar:"#D4537E"},
+    desc:"Interesele tale artistice reflectă o sensibilitate deosebită față de frumos, de expresie și de originalitate. Ești o persoană care percepe lumea mai nuanțat decât media — culorile, sunetele, cuvintele, formele au o greutate emoțională reală pentru tine. Nu te mulțumești cu soluțiile standard — vrei să aduci ceva al tău, ceva unic în orice faci. Mediile rigide, birocratice sau lipsite de creativitate te sufocă rapid. În schimb, înflorești acolo unde ai libertate să experimentezi, să greșești și să inovezi. Ai o capacitate naturală de a transforma idei abstracte în lucruri concrete și memorabile. Oamenii cu profil Artistic dominant sunt cei care dau viață și sens lucrurilor.",
+    traits:["Creativitate și originalitate","Sensibilitate estetică","Expresie liberă","Imaginație vizuală","Gândire neconvențională","Implicare emoțională","Inovare continuă"]},
+  S:{ name:"Social", icon:"🤝", color:{bg:"#FAEEDA",border:"#FAC775",text:"#633806",bar:"#BA7517"},
+    desc:"Interesele tale sociale dezvăluie o persoană profund orientată spre oameni, cu o capacitate naturală de empatie și conexiune umană. Nu lucrezi doar cu sau pentru oameni — lucrezi din cauza oamenilor. Relațiile, poveștile, nevoile celorlalți te energizează și îți dau sens. Ești un ascultător atent, un comunicator cald și ai darul de a face oamenii să se simtă înțeleși și valorizați. Te implici emoțional în ceea ce faci și vrei să știi că munca ta contează direct în viața cuiva. Oamenii cu profil Social dominant sunt cei care cimentează echipele și lasă oamenii mai buni decât i-au găsit.",
+    traits:["Empatie autentică","Comunicare caldă","Orientare spre ajutor","Lucru în echipă","Abilități de ascultare","Grijă pentru ceilalți","Mediere și facilitare"]},
+  E:{ name:"Întreprinzător", icon:"📢", color:{bg:"#FAECE7",border:"#F0997B",text:"#712B13",bar:"#D85A30"},
+    desc:"Interesele tale întreprinzătoare arată că ești o persoană dinamică, ambițioasă și cu un magnetism natural de lider. Ești atras de provocări, de competiție și de situații în care poți influența direcția lucrurilor. Ai o energie contagioasă, știi să vinzi idei, să motivezi oamenii și să obții angajament de la cei din jur. Nu te mulțumești să execuți — vrei să decizi, să inițiezi, să construiești. Riscul calculat nu te sperie — dimpotrivă, adrenalina incertitudinii te activează. Oamenii cu profil Întreprinzător dominant sunt cei care pornesc proiecte și transformă ideile în realitate.",
+    traits:["Leadership natural","Persuasiune și influență","Asumare de riscuri","Energie și ambiție","Gândire strategică","Spirit antreprenorial","Orientare spre rezultate"]},
+  C:{ name:"Convențional", icon:"📋", color:{bg:"#F1EFE8",border:"#B4B2A9",text:"#444441",bar:"#888780"},
+    desc:"Interesele tale convenționale reflectă o persoană disciplinată, ordonată și cu o capacitate ieșită din comun de a gestiona complexitatea prin structură. Ești cel care pune ordine acolo unde alții văd haos — creezi sisteme, proceduri, arhive și fluxuri de lucru care funcționează. Nu ești atras de imprevizibil sau de risc nejustificat — preferi certitudinea, precizia și un cadru clar în care să excelezi. Ai atenție remarcabilă la detalii și te simți confortabil cu date, cifre și documente. Oamenii cu profil Convențional dominant sunt coloana vertebrală a oricărei organizații.",
+    traits:["Disciplină și ordine","Atenție la detalii","Precizie și acuratețe","Gestionare eficientă","Respectarea procedurilor","Fiabilitate","Lucru cu date și cifre"]},
+  D:{ name:"Digital", icon:"💻", color:{bg:"#EEEDFE",border:"#AFA9EC",text:"#3C3489",bar:"#7F77DD"},
+    desc:"Interesele tale digitale arată că ești complet acasă în lumea tehnologiei, platformelor online și inovației digitale. Nu ești doar un utilizator pasiv al tehnologiei — ești curios despre cum funcționează, o explorezi activ și ai o intuiție naturală pentru cum poate fi folosită creativ sau strategic. Ești confortabil cu instrumente de ultimă generație, de la inteligență artificială și automatizare până la platforme de creare de conținut sau analiză de date. Oamenii cu profil Digital dominant sunt cei care construiesc lumea de mâine.",
+    traits:["Fluență digitală","Gândire tehnologică","Adaptabilitate la inovație","Creare conținut digital","Analiza datelor","Curiozitate pentru tech","Orientare spre viitor"]}
+};
+
+const COMBO = {
+  "R-I":{desc:"Combini interesele practice cu gândirea analitică — ești potrivit pentru profesii tehnico-științifice unde contează atât precizia fizică, cât și profunzimea intelectuală.",jobs:[{n:"Inginer de proiectare",d:"Proiectează sisteme și echipamente"},{n:"Medic specialist",d:"Diagnostic și intervenții clinice"},{n:"Geolog de teren",d:"Cercetare și explorare geologică"},{n:"Biomecanician",d:"Analizează mișcarea umană"},{n:"Tehnician de laborator",d:"Execuție și analiză experimente"},{n:"Arhitect peisagist",d:"Design funcțional spații exterioare"},{n:"Pilot de aviație",d:"Operare aeronave cu precizie"},{n:"Agronom cercetător",d:"Știință aplicată în agricultură"}]},
+  "R-A":{desc:"Ești practic și creativ — preferi să construiești lucruri care au și estetică, nu doar utilitate.",jobs:[{n:"Arhitect",d:"Design și construcție spații"},{n:"Designer industrial",d:"Produse funcționale cu estetică"},{n:"Meșteșugar / Luthier",d:"Creație manuală de precizie"},{n:"Decorator de interior",d:"Transformare spații cu materiale"},{n:"Restaurator de artă",d:"Recuperare și conservare opere"},{n:"Designer de mobilier",d:"Combinație de artă și inginerie"},{n:"Grafician tipograf",d:"Design aplicat în producție fizică"}]},
+  "R-S":{desc:"Ești practic și empatic — potrivit pentru profesii în care ajuți oamenii prin intervenție directă, fizică sau tehnică.",jobs:[{n:"Kinetoterapeut",d:"Recuperare fizică prin mișcare"},{n:"Paramedic",d:"Intervenție medicală de urgență"},{n:"Profesor educație fizică",d:"Instruire fizică în mediu social"},{n:"Ergoterapeut",d:"Recuperare prin activități practice"},{n:"Pompier",d:"Intervenție fizică de salvare"},{n:"Instructor sportiv",d:"Antrenament și ghidare personală"},{n:"Fizioterapeut",d:"Tratament prin mijloace fizice"}]},
+  "R-E":{desc:"Ești practic și ambițios — atras de conducerea proiectelor tehnice mari sau de antreprenoriat în domenii concrete.",jobs:[{n:"Manager de construcții",d:"Coordonare șantiere și echipe"},{n:"Antreprenor construcții",d:"Afaceri în domeniu tehnic"},{n:"Director de producție",d:"Conducere operațiuni în fabrici"},{n:"Inginer de vânzări",d:"Vânzare soluții tehnice complexe"},{n:"Manager logistică",d:"Coordonare lanțuri aprovizionare"},{n:"Antreprenor agricol",d:"Business în agricultură sau agro-tech"}]},
+  "R-C":{desc:"Ești precis, ordonat și tehnic — excelezi în medii structurate cu proceduri și standarde ridicate.",jobs:[{n:"Topograf",d:"Măsurători precise de teren"},{n:"Tehnoredactor CAD",d:"Desenare tehnică computerizată"},{n:"Controlor de calitate",d:"Verificare conformitate produse"},{n:"Operator CNC",d:"Programare mașini de precizie"},{n:"Administrator rețea hardware",d:"Mentenanță infrastructură IT"},{n:"Logistician",d:"Gestionare stocuri și depozite"}]},
+  "R-D":{desc:"Combini orientarea practică cu fluența digitală — potrivit pentru sisteme tehnice moderne la intersecția fizic-digital.",jobs:[{n:"Inginer robotică",d:"Proiectare și programare roboți"},{n:"Tehnician IoT",d:"Dispozitive inteligente conectate"},{n:"Engineer DevOps",d:"Infrastructură și automatizare"},{n:"Imprimar 3D industrial",d:"Producție digitală de piese"},{n:"Specialist AR/VR",d:"Sisteme aplicate industrial"},{n:"Drone operator tehnic",d:"Operare și mentenanță drone"}]},
+  "I-A":{desc:"Ești intelectual și creativ — atras de domenii unde gândirea profundă se întâlnește cu expresia estetică.",jobs:[{n:"UX Researcher",d:"Cercetare comportament utilizatori"},{n:"Arhitect de informație",d:"Structurare conținut complex"},{n:"Scriitor popularizare știință",d:"Comunicare știință publicului"},{n:"Game designer",d:"Creație mecanici și narațiuni"},{n:"Profesor universitar",d:"Cercetare și predare înalt nivel"},{n:"Critic de artă / Curator",d:"Analiză și interpretare opere"},{n:"Copywriter strategic",d:"Scriere bazată pe date și psihologie"}]},
+  "I-S":{desc:"Ești analitic și empatic — potrivit pentru profesii care implică înțelegerea profundă a oamenilor sau sistemelor sociale.",jobs:[{n:"Psiholog clinician",d:"Evaluare și intervenție psihologică"},{n:"Cercetător științe sociale",d:"Studiu comportament uman"},{n:"Medic specialist",d:"Diagnostic complex bazat pe dovezi"},{n:"Epidemiolog",d:"Analiza răspândirii bolilor"},{n:"Sociolog aplicat",d:"Cercetare socială pentru politici"},{n:"Neuropsiholog",d:"Relația creier-comportament"},{n:"Consilier educațional",d:"Evaluare și orientare școlară"}]},
+  "I-E":{desc:"Ești analitic și ambițios — potrivit pentru roluri de conducere intelectuală sau antreprenoriat bazat pe inovație.",jobs:[{n:"Consultant de strategie",d:"Analiză și soluții pentru companii"},{n:"Analist de investiții",d:"Evaluare financiară și risc"},{n:"Antreprenor tech",d:"Startup bazat pe inovație"},{n:"Director cercetare-dezvoltare",d:"Conducere inovație în organizații"},{n:"Avocat de afaceri",d:"Consultanță juridică strategică"},{n:"Economist senior",d:"Modele economice și prognoze"}]},
+  "I-C":{desc:"Ești analitic și ordonat — excelezi în medii care cer precizie intelectuală și standarde ridicate de acuratețe.",jobs:[{n:"Actuar",d:"Evaluare matematică a riscurilor"},{n:"Analist de date",d:"Procesare seturi mari de date"},{n:"Auditor financiar",d:"Verificare conformitate financiară"},{n:"Bioinformatician",d:"Analiză date biologice"},{n:"Statistician",d:"Modele statistice și inferențe"},{n:"Cercetător farmaceutic",d:"Studii clinice și documentare"}]},
+  "I-D":{desc:"Ești analitic și digital — perfect poziționat pentru carierele de viitor în știința datelor și tehnologie avansată.",jobs:[{n:"Data scientist",d:"Modele predictive și ML"},{n:"AI/ML engineer",d:"Sisteme de inteligență artificială"},{n:"Cercetător informatică",d:"Algoritmi și sisteme computaționale"},{n:"Analist cybersecurity",d:"Detectare atacuri cibernetice"},{n:"Cloud architect",d:"Arhitecturi și infrastructuri cloud"},{n:"Quantitative analyst",d:"Modele matematice în finanțe"}]},
+  "A-S":{desc:"Ești creativ și empatic — potrivit pentru profesii care combină expresia artistică cu impactul uman direct.",jobs:[{n:"Art-terapeut",d:"Vindecare prin artă și expresie"},{n:"Profesor de artă / muzică",d:"Transmiterea pasiunii creative"},{n:"Jurnalist cultural",d:"Povestire și comunicare culturală"},{n:"Regizor teatru comunitar",d:"Artă cu impact social direct"},{n:"Animator social",d:"Activități creative pentru comunități"},{n:"Logoped prin artă",d:"Terapie prin narațiune și expresie"}]},
+  "A-E":{desc:"Ești creativ și ambițios — potrivit pentru a conduce proiecte creative sau a construi branduri.",jobs:[{n:"Director creativ",d:"Conducere viziune artistică"},{n:"Antreprenor industrie creativă",d:"Agenții, studiouri, branduri"},{n:"Producer film / muzică",d:"Coordonare proiecte artistice"},{n:"Brand strategist",d:"Construire identitate vizuală"},{n:"Event designer",d:"Crearea experiențelor memorabile"},{n:"Creative director publicitate",d:"Concepte publicitare inovatoare"}]},
+  "A-C":{desc:"Ești creativ și precis — excelezi în producția artistică de înaltă calitate, unde detaliul tehnic și estetica merg împreună.",jobs:[{n:"Animator 3D / VFX artist",d:"Animație și efecte vizuale"},{n:"Tipograf și designer editorial",d:"Design de carte și publicații"},{n:"Ilustrator tehnic",d:"Documentație vizuală precisă"},{n:"Fotograf de studio",d:"Fotografie controlată"},{n:"Muzician de studio / Aranjor",d:"Compoziție cu atenție la detalii"},{n:"Conservator-restaurator",d:"Restaurare patrimoniu cultural"}]},
+  "A-D":{desc:"Ești creativ și digital — în miezul economiei creative digitale, la intersecția artă, tehnologie și comunicare.",jobs:[{n:"UX/UI designer",d:"Interfețe frumoase și funcționale"},{n:"Motion designer",d:"Animație și grafică digitală"},{n:"Creator conținut digital",d:"Video, podcast, blog"},{n:"Web designer",d:"Site-uri estetice și funcționale"},{n:"Social media art director",d:"Identitate vizuală pe platforme"},{n:"Game artist",d:"Concept art pentru jocuri"}]},
+  "S-E":{desc:"Ești social și ambițios — potrivit pentru a conduce oameni și a construi organizații cu impact.",jobs:[{n:"Manager resurse umane",d:"Conducere și dezvoltare echipe"},{n:"Director de ONG",d:"Leadership în organizații sociale"},{n:"Antreprenor social",d:"Business cu misiune comunitară"},{n:"Coach și mentor de carieră",d:"Ghidare profesională"},{n:"Recrutor senior",d:"Identificare și atragere talente"},{n:"Trainer organizațional",d:"Dezvoltarea oamenilor în companii"}]},
+  "S-C":{desc:"Ești empatic și ordonat — potrivit pentru profesii care cer grijă față de oameni și rigoare procedurală.",jobs:[{n:"Asistent medical",d:"Îngrijire cu protocol precis"},{n:"Consilier școlar",d:"Orientare elevi în sistem"},{n:"Logoped",d:"Terapie structurată a limbajului"},{n:"Farmacist",d:"Consiliere și gestionare medicamente"},{n:"Specialist asigurări sociale",d:"Administrare drepturi și dosare"},{n:"Coordonator proiecte sociale",d:"Organizare programe asistență"}]},
+  "S-D":{desc:"Ești social și digital — potrivit pentru profesii care folosesc tehnologia pentru a conecta oameni și a educa online.",jobs:[{n:"Community manager",d:"Gestionare comunități online"},{n:"E-learning designer",d:"Cursuri și experiențe educative digitale"},{n:"Social media manager",d:"Comunicare cu publicul online"},{n:"Psiholog online",d:"Consiliere prin platforme digitale"},{n:"HR tech specialist",d:"Recrutare cu instrumente digitale"},{n:"Customer success manager",d:"Relație clienți în produse digitale"}]},
+  "E-C":{desc:"Ești ambițios și ordonat — potrivit pentru conducerea operațiunilor de afaceri cu execuție precisă.",jobs:[{n:"Manager financiar",d:"Bugetare și control financiar"},{n:"Director operațional (COO)",d:"Coordonare eficientă organizație"},{n:"Consultant de management",d:"Optimizare procese în companii"},{n:"Manager de proiect",d:"Execuție structurată proiecte"},{n:"Auditor intern",d:"Verificare conformitate eficiență"},{n:"Ofițer de conformitate",d:"Respectare reglementări"}]},
+  "E-D":{desc:"Ești ambițios și digital — perfect pentru antreprenoriat tech, marketing digital sau leadership în companii inovative.",jobs:[{n:"Antreprenor digital / Founder",d:"Business în ecosistem tech"},{n:"Product manager",d:"Definire și execuție produse digitale"},{n:"Digital marketing manager",d:"Strategii și campanii digitale"},{n:"Growth hacker",d:"Creștere accelerată prin experimente"},{n:"Venture capital analyst",d:"Evaluare și investiție în startupuri"},{n:"Business development tech",d:"Parteneriate în tech"}]},
+  "C-D":{desc:"Ești precis și digital — potrivit pentru roluri care cer rigoare analitică în medii tehnologice.",jobs:[{n:"Database administrator",d:"Gestionare baze de date"},{n:"Business analyst IT",d:"Cerințe și procese software"},{n:"Specialist ERP",d:"Implementare sisteme de gestiune"},{n:"Contabil digital / FinTech",d:"Finanțe în ecosisteme digitale"},{n:"QA engineer",d:"Testare sistematică software"},{n:"IT auditor",d:"Conformitate sisteme informatice"}]}
+};
+
+function getComboKey(top3){
+  const order=["R","I","A","S","E","C","D"],pairs=[];
+  for(let i=0;i<top3.length;i++)
+    for(let j=i+1;j<top3.length;j++){
+      const a=top3[i],b=top3[j];
+      pairs.push(order.indexOf(a)<order.indexOf(b)?a+"-"+b:b+"-"+a);
+    }
+  for(const k of pairs) if(COMBO[k]) return k;
+  return pairs[0];
+}
+
+const QS=[
+  {t:"R",q:"Îmi place să repar sau să construiesc obiecte cu mâinile."},
+  {t:"R",q:"Activitățile fizice în aer liber (grădinărit, sport, agricultură) mă atrag."},
+  {t:"R",q:"Mă simt bine când lucrez cu unelte, mașini sau echipamente."},
+  {t:"R",q:"Prefer să rezolv probleme practice, nu să teoretizez."},
+  {t:"R",q:"Ingineria, mecanica sau construcțiile mă interesează."},
+  {t:"R",q:"Urmez cu ușurință proceduri tehnice și instrucțiuni pas cu pas."},
+  {t:"R",q:"Mă satisface să văd un rezultat concret al muncii mele."},
+  {t:"R",q:"Sunt atras de profesii care implică abilități fizice sau motrice fine."},
+  {t:"R",q:"Îmi place să demontez și să înțeleg cum funcționează obiectele."},
+  {t:"R",q:"Prefer lucrul pe teren sau în atelier față de lucrul la birou."},
+  {t:"R",q:"Mă descurc bine cu orientarea în spațiu și cu planurile tehnice."},
+  {t:"R",q:"Activitățile care implică coordonare fizică și precizie mă motivează."},
+  {t:"I",q:"Cercetez cu plăcere subiecte care mă intrigă, chiar și în afara școlii."},
+  {t:"I",q:"Rezolvarea problemelor complexe îmi aduce satisfacție autentică."},
+  {t:"I",q:"Sunt curios în legătură cu fenomenele din natură sau din societate."},
+  {t:"I",q:"Analizez datele înainte de a lua orice decizie importantă."},
+  {t:"I",q:"Disciplinele științifice (fizică, chimie, biologie, matematică) mă atrag."},
+  {t:"I",q:"Îmi place să testez ipoteze și să trag concluzii din experimente."},
+  {t:"I",q:"Citesc cu plăcere articole sau cărți despre subiecte tehnice sau academice."},
+  {t:"I",q:"Prefer logica și dovezile în fața intuiției sau a opiniei personale."},
+  {t:"I",q:"Mă fascinează întrebările fără răspuns clar — îmi place să le explorez."},
+  {t:"I",q:"Lucrez bine independent când am o problemă interesantă de rezolvat."},
+  {t:"I",q:"Îmi place să observ detalii pe care alții le ignoră."},
+  {t:"I",q:"Prefer să înțeleg de ce funcționează ceva, nu doar cum să îl folosesc."},
+  {t:"A",q:"Creez cu plăcere — desenez, scriu, compun sau improvizez."},
+  {t:"A",q:"Mă exprim mai bine prin artă sau creativitate decât prin limbaj formal."},
+  {t:"A",q:"Estetica (design, culori, forme, armonie) contează mult pentru mine."},
+  {t:"A",q:"Prefer libertatea de exprimare față de reguli și structuri rigide."},
+  {t:"A",q:"Teatrul, filmul, fotografia sau moda mă atrag cu adevărat."},
+  {t:"A",q:"Creez sau apreciez conținut vizual, muzical sau literar."},
+  {t:"A",q:"Mediile creative și neconvenționale mă stimulează cel mai mult."},
+  {t:"A",q:"Originalitatea și inovarea contează mai mult pentru mine decât eficiența."},
+  {t:"A",q:"Îmi place să transform idei abstracte în lucruri vizibile sau audibile."},
+  {t:"A",q:"Munca mea trebuie să aibă o dimensiune estetică sau expresivă."},
+  {t:"A",q:"Îmi vine ușor să găsesc soluții neconvenționale la probleme."},
+  {t:"A",q:"Mă implic emoțional în proiecte și îmi pasă de detaliile artistice."},
+  {t:"S",q:"Îmi place să ajut oamenii să-și rezolve problemele personale sau emoționale."},
+  {t:"S",q:"Mă simt împlinit când predau, consiliez sau sprijin pe cineva."},
+  {t:"S",q:"Comunicarea și relațiile interumane sunt punctele mele forte."},
+  {t:"S",q:"Empatia și înțelegerea celorlalți vin natural pentru mine."},
+  {t:"S",q:"Prefer să lucrez în echipă, în contact direct cu oamenii."},
+  {t:"S",q:"Contribuția la bunăstarea altora mă motivează mai mult decât câștigul personal."},
+  {t:"S",q:"Psihologia, sociologia sau pedagogia mă interesează."},
+  {t:"S",q:"Mediez cu ușurință conflicte și găsesc soluții pentru toți."},
+  {t:"S",q:"Mă energizează interacțiunile sociale, nu mă epuizează."},
+  {t:"S",q:"Oamenii apelează adesea la mine pentru sfaturi sau suport emoțional."},
+  {t:"S",q:"Vreau o carieră în care să creez impact direct în viața oamenilor."},
+  {t:"S",q:"Îmi place să organizez activități de grup sau să facilitez discuții."},
+  {t:"E",q:"Îmi place să conving și să influențez deciziile altora."},
+  {t:"E",q:"Sunt atras de roluri de conducere sau coordonare."},
+  {t:"E",q:"Negocierea și vânzarea mi se par provocatoare și stimulante."},
+  {t:"E",q:"Îmi asum riscuri calculate pentru a obține rezultate semnificative."},
+  {t:"E",q:"Mă entuziasmează să pornesc proiecte noi sau să dezvolt idei de afaceri."},
+  {t:"E",q:"Sunt energic și perseverent în atingerea obiectivelor stabilite."},
+  {t:"E",q:"Politica, dreptul sau managementul de afaceri mă interesează."},
+  {t:"E",q:"Îmi place să prezint idei în public sau să susțin prezentări."},
+  {t:"E",q:"Competiția mă motivează — vreau să fiu printre cei mai buni."},
+  {t:"E",q:"Construirea rețelei profesionale și networking-ul mi se par naturale."},
+  {t:"E",q:"Pot să mobilizez și să motivez oamenii din jurul meu cu ușurință."},
+  {t:"E",q:"Vreau să am propriul business sau să ocup o funcție de conducere."},
+  {t:"C",q:"Prefer activitățile organizate, cu proceduri clare și bine definite."},
+  {t:"C",q:"Sunt atent la detalii și îmi place să păstrez ordine în tot ceea ce fac."},
+  {t:"C",q:"Mă simt confortabil cu sarcini repetitive și previzibile."},
+  {t:"C",q:"Îmi place să clasific, să arhivez sau să gestionez date și documente."},
+  {t:"C",q:"Respect regulile și normele unui mediu de lucru structurat."},
+  {t:"C",q:"Contabilitatea, administrarea sau logistica mă atrag."},
+  {t:"C",q:"Prefer un mediu stabil față de unul cu schimbări frecvente."},
+  {t:"C",q:"Sunt eficient când urmez pași bine definiți și proceduri exacte."},
+  {t:"C",q:"Mă pricep să gestionez resurse, bugete sau inventare."},
+  {t:"C",q:"Documentele și fișierele bine organizate îmi dau o stare de confort."},
+  {t:"C",q:"Lucrez bine cu tabele, formulare și baze de date."},
+  {t:"C",q:"Îmi place să verific și să corectez erori — precizia contează pentru mine."},
+  {t:"D",q:"Explorez cu plăcere aplicații, platforme sau instrumente digitale noi."},
+  {t:"D",q:"Mă interesează modul în care funcționează tehnologia și internetul."},
+  {t:"D",q:"Creez conținut online — videoclipuri, postări, podcasturi sau site-uri."},
+  {t:"D",q:"Analiza datelor digitale sau a comportamentului online mă fascinează."},
+  {t:"D",q:"Sunt confortabil cu instrumente de inteligență artificială, automatizare sau cloud."},
+  {t:"D",q:"Carierele legate de tech (programare, cybersecurity, UX, gaming) mă atrag."},
+  {t:"D",q:"Prefer să rezolv probleme folosind soluții digitale și inovative."},
+  {t:"D",q:"Marketingul digital, e-commerce sau rețelele sociale mă interesează profesional."},
+  {t:"D",q:"Înțeleg și pot explica concepte precum algoritmi, date sau rețele digitale."},
+  {t:"D",q:"Urmăresc tendințele din tech și inovație și rămân la curent cu noutățile."},
+  {t:"D",q:"Construiesc sau aș vrea să construiesc produse sau servicii digitale."},
+  {t:"D",q:"Mediul virtual (comunități online, platforme, lucru remote) mi se pare natural."}
+];
+
+const PAGE_SIZE=7;
+let answers={},currentPage=0;
+const totalPages=Math.ceil(QS.length/PAGE_SIZE);
+
+function startQuiz(){showScreen("sc-quiz");renderPage();}
+function showScreen(id){
+  document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  window.scrollTo(0,0);
+}
+function renderPage(){
+  const s=currentPage*PAGE_SIZE,e=Math.min(s+PAGE_SIZE,QS.length);
+  let html="";
+  for(let i=s;i<e;i++){
+    const q=QS[i],v=answers[i];
+    html+=`<div class="qcard"><div class="qtext">${i+1}. ${q.q}</div><div class="opts">
+      <button class="ob ${v===2?"s2":""}" onclick="sa(${i},2)">Da, complet</button>
+      <button class="ob ${v===1?"s1":""}" onclick="sa(${i},1)">Parțial</button>
+      <button class="ob ${v===0?"s0":""}" onclick="sa(${i},0)">Nu mă reprezintă</button>
+    </div></div>`;
+  }
+  document.getElementById("qcon").innerHTML=html;
+  const pct=Math.round(((currentPage+1)/totalPages)*100);
+  document.getElementById("pfill").style.width=pct+"%";
+  document.getElementById("plbl").textContent="Pagina "+(currentPage+1)+" din "+totalPages+" · "+pct+"% completat";
+  document.getElementById("bprev").disabled=currentPage===0;
+  document.getElementById("bnext").textContent=currentPage===totalPages-1?"Vezi profilul →":"Următor →";
+}
+function sa(i,v){answers[i]=v;renderPage();}
+function pageOk(){
+  const s=currentPage*PAGE_SIZE,e=Math.min(s+PAGE_SIZE,QS.length);
+  for(let i=s;i<e;i++) if(answers[i]===undefined) return false;
+  return true;
+}
+function nextPage(){
+  if(!pageOk()){alert("Te rugăm să răspunzi la toate întrebările de pe această pagină.");return;}
+  if(currentPage<totalPages-1){currentPage++;renderPage();}
+  else showResults();
+}
+function prevPage(){if(currentPage>0){currentPage--;renderPage();}}
+function showResults(){
+  const scores={R:0,I:0,A:0,S:0,E:0,C:0,D:0};
+  QS.forEach((q,i)=>{if(answers[i]!==undefined) scores[q.t]+=answers[i];});
+  const MAX=24,pct={};
+  Object.keys(scores).forEach(k=>{pct[k]=Math.round((scores[k]/MAX)*100);});
+  const sorted=Object.entries(pct).sort((a,b)=>b[1]-a[1]);
+  const top3=sorted.slice(0,3).map(x=>x[0]);
+  document.getElementById("pcode").textContent=top3.join("-");
+  document.getElementById("pnames").textContent=top3.map(k=>T[k].name).join(" · ");
+  const medals=["🥇","🥈","🥉"],ranks=["Tipul #1","Tipul #2","Tipul #3"];
+  document.getElementById("top3g").innerHTML=top3.map((k,i)=>{
+    const t=T[k],v=pct[k];
+    return `<div class="tcard" style="background:${t.color.bg};border-color:${t.color.border};">
+      <div class="trank" style="color:${t.color.text};">${medals[i]} ${ranks[i]}</div>
+      <span class="ticon">${t.icon}</span>
+      <div class="tname" style="color:${t.color.text};">${t.name}</div>
+      <div class="tscore" style="color:${t.color.text};">${v}%</div>
+      <div class="tscore-lbl" style="color:${t.color.text};">din 100</div>
+    </div>`;
+  }).join("");
+  document.getElementById("allscores").innerHTML=sorted.map(([k,v])=>{
+    const t=T[k];
+    return `<div class="srow"><div class="slbl">${t.icon} ${t.name}</div>
+      <div class="sbar-wrap"><div class="sbar" style="width:${v}%;background:${t.color.bar};"></div></div>
+      <div class="snum">${v}%</div></div>`;
+  }).join("");
+  document.getElementById("int-descs").innerHTML=top3.map(k=>{
+    const t=T[k],v=pct[k];
+    return `<div class="int-card" style="border-left-color:${t.color.bar};">
+      <div class="int-header"><span class="int-icon">${t.icon}</span>
+        <span class="int-title">${t.name}</span>
+        <span class="int-score-pill" style="background:${t.color.bg};color:${t.color.text};border:1px solid ${t.color.border};">${v}%</span>
+      </div>
+      <div class="int-desc">${t.desc}</div>
+      <div class="int-traits">${t.traits.map(tr=>`<span class="trait-chip" style="background:${t.color.bg};border-color:${t.color.border};color:${t.color.text};">${tr}</span>`).join("")}</div>
+    </div>`;
+  }).join("");
+  const ckey=getComboKey(top3);
+  const combo=COMBO[ckey]||{desc:"Combinația ta de interese este unică. Explorează profesii care îmbină cele trei domenii dominante.",jobs:[]};
+  document.getElementById("prof-section").innerHTML=`
+    <p style="font-size:12px;color:#aaa;margin-bottom:0.5rem;">Profil combinat: <strong style="color:#555;">${top3.join(" + ")}</strong></p>
+    <p>${combo.desc}</p>
+    <div class="prof-grid">${combo.jobs.map(j=>`<div class="prof-chip">${j.n}<small>${j.d}</small></div>`).join("")}</div>`;
+  showScreen("sc-results");
+}
+function restartQuiz(){answers={};currentPage=0;showScreen("sc-intro");}
+</script>
+</body>
+</html>
